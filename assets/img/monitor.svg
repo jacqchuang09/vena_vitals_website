@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none" role="img" aria-label="Vēna Vitals waveform monitor showing live blood pressure and pulse">
+  <defs>
+    <linearGradient id="mBar" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#161618"/>
+      <stop offset="1" stop-color="#0c0c0d"/>
+    </linearGradient>
+    <!-- one repeatable beat for each trace (period 80 / 96) -->
+    <path id="artBeat" d="M0 205 L9 205 L18 112 L27 150 L33 136 L41 152 L53 170 L80 205"/>
+    <path id="plethBeat" d="M0 410 C 22 410 30 322 48 322 C 66 322 74 405 96 410"/>
+    <clipPath id="artClip"><rect x="30" y="80" width="496" height="174"/></clipPath>
+    <clipPath id="plethClip"><rect x="30" y="270" width="496" height="174"/></clipPath>
+  </defs>
+
+  <!-- bezel + screen -->
+  <rect x="2" y="2" width="796" height="556" rx="22" fill="#e7e7e8"/>
+  <rect x="14" y="14" width="772" height="532" rx="14" fill="#0a0a0b"/>
+
+  <!-- top bar -->
+  <path d="M14 28 a14 14 0 0 1 14 -14 h744 a14 14 0 0 1 14 14 v34 h-772 z" fill="url(#mBar)"/>
+  <text x="34" y="46" font-family="'Space Mono', monospace" font-size="14" fill="#8a8a90">AUG 18 2026</text>
+  <g transform="translate(338 26)">
+    <path d="M6 9 q5 -11 12 0 q5 10 12 0" stroke="#d9534f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="36" y="15" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="17"><tspan fill="#d9534f">vēna</tspan><tspan fill="#8f9094">vitals</tspan></text>
+  </g>
+  <text x="688" y="46" font-family="'Space Mono', monospace" font-size="14" fill="#8a8a90" text-anchor="end">10:28:20</text>
+  <rect x="700" y="33" width="28" height="15" rx="3" fill="none" stroke="#8a8a90" stroke-width="1.5"/>
+  <rect x="702" y="35" width="20" height="11" rx="1" fill="#4ad07f"/>
+
+  <!-- waveform panels -->
+  <g>
+    <rect x="30" y="78" width="496" height="178" rx="8" fill="#0c0c0e" stroke="#1f1f22"/>
+    <path d="M30 100 H526 M30 140 H526 M30 180 H526 M30 220 H526" stroke="#141417" stroke-width="1"/>
+    <text x="42" y="96" font-family="'Space Mono', monospace" font-size="10" fill="#6a6a70" letter-spacing="1">ART · mmHg</text>
+    <g clip-path="url(#artClip)">
+      <g fill="none" stroke="#e8615c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#artBeat" x="30"/><use href="#artBeat" x="110"/><use href="#artBeat" x="190"/><use href="#artBeat" x="270"/><use href="#artBeat" x="350"/><use href="#artBeat" x="430"/><use href="#artBeat" x="510"/><use href="#artBeat" x="590"/><use href="#artBeat" x="670"/><use href="#artBeat" x="750"/><use href="#artBeat" x="830"/><use href="#artBeat" x="910"/><use href="#artBeat" x="990"/>
+        <animateTransform attributeName="transform" attributeType="XML" type="translate" from="0 0" to="-480 0" dur="3.4s" repeatCount="indefinite"/>
+      </g>
+    </g>
+  </g>
+  <g>
+    <rect x="30" y="268" width="496" height="178" rx="8" fill="#0c0c0e" stroke="#1f1f22"/>
+    <path d="M30 300 H526 M30 340 H526 M30 380 H526 M30 420 H526" stroke="#141417" stroke-width="1"/>
+    <text x="42" y="288" font-family="'Space Mono', monospace" font-size="10" fill="#6a6a70" letter-spacing="1">PLETH</text>
+    <g clip-path="url(#plethClip)">
+      <g fill="none" stroke="#41d2e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#plethBeat" x="30"/><use href="#plethBeat" x="126"/><use href="#plethBeat" x="222"/><use href="#plethBeat" x="318"/><use href="#plethBeat" x="414"/><use href="#plethBeat" x="510"/><use href="#plethBeat" x="606"/><use href="#plethBeat" x="702"/><use href="#plethBeat" x="798"/><use href="#plethBeat" x="894"/><use href="#plethBeat" x="990"/>
+        <animateTransform attributeName="transform" attributeType="XML" type="translate" from="0 0" to="-480 0" dur="4.6s" repeatCount="indefinite"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- readout column -->
+  <rect x="544" y="78" width="226" height="248" rx="10" fill="#161618" stroke="#232327"/>
+  <text x="560" y="104" font-family="'Space Mono', monospace" font-size="12" fill="#7a7a80">mmHg</text>
+  <text x="560" y="152" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="48" fill="#ffffff">127</text>
+  <text x="752" y="152" font-family="'Space Mono', monospace" font-size="11" fill="#7a7a80" text-anchor="end">SYS</text>
+  <text x="560" y="208" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="48" fill="#d9534f">84</text>
+  <text x="752" y="208" font-family="'Space Mono', monospace" font-size="11" fill="#7a7a80" text-anchor="end">DIA</text>
+  <text x="560" y="258" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="34" fill="#cfcfd2">(96)</text>
+  <text x="752" y="258" font-family="'Space Mono', monospace" font-size="11" fill="#7a7a80" text-anchor="end">MAP</text>
+
+  <rect x="544" y="338" width="226" height="108" rx="10" fill="#161618" stroke="#232327"/>
+  <text x="560" y="364" font-family="'Space Mono', monospace" font-size="13" fill="#41d2e0">Pulse</text>
+  <text x="560" y="424" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="56" fill="#41d2e0">64</text>
+
+  <!-- foot: LIVE toggle -->
+  <rect x="30" y="464" width="120" height="40" rx="20" fill="#1a0f0f" stroke="#5c2a28"/>
+  <circle cx="54" cy="484" r="5" fill="#d9534f"/>
+  <text x="70" y="489" font-family="'Space Mono', monospace" font-size="12" fill="#fff" letter-spacing="2">LIVE</text>
+  <text x="170" y="489" font-family="'Space Mono', monospace" font-size="11" fill="#5a5a60">tap to pause</text>
+</svg>

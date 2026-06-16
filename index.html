@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vēna Vitals | Continuous Vitals, Reinvented</title>
+  <meta name="description" content="Vēna Vitals builds wearable, non-invasive sensors for continuous blood pressure and vital-sign monitoring. Clinical-grade data, anywhere." />
+  <link rel="icon" type="image/png" href="assets/img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- cursor-following glow, spans every section -->
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Vēna Vitals home">
+      <img src="assets/img/icon.png" alt="" class="nav__mark" />
+      <span class="nav__word"><span class="brand-r">vēna</span><span class="brand-g">vitals</span></span>
+    </a>
+    <nav class="nav__pills" aria-label="Primary">
+      <a href="#tech" class="pill">Technology</a>
+      <a href="#product" class="pill">Product</a>
+      <a href="#features" class="pill">Why Vēna</a>
+      <a href="#evidence" class="pill">Evidence</a>
+      <a href="#faq" class="pill">FAQ</a>
+    </nav>
+    <a href="#contact" class="pill pill--solid">Request a demo</a>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-text-contents">
+        <p class="hero__eyebrow"><span class="dot"></span> wearable vitals &nbsp;/&nbsp; est. continuous</p>
+        <h1 class="hero__title">
+          <span class="split">CONTINUOUS</span>
+          <span class="split split--accent">VITALS</span>
+        </h1>
+        <div class="hero__stage">
+          <img src="assets/img/hero-sensor.svg" alt="Vēna Vitals flexible skin sensor with live pulse" class="hero__product" />
+          <div class="hero__live" aria-hidden="true">
+            <span class="hero__live-dot"></span>
+            <span class="hero__live-val" id="heroBpm">64</span>
+            <span class="hero__live-unit">BPM</span>
+          </div>
+        </div>
+        <p class="hero__sub">A soft, skin-worn sensor that reads your blood pressure and vital signs around the clock. No cuff, no clinic, no interruption.</p>
+        <div class="hero__cta">
+          <a href="#contact" class="btn btn--solid">Request a demo</a>
+          <a href="#tech" class="btn btn--ghost">How it works →</a>
+        </div>
+      </div>
+    </div>
+    <a href="#statement" class="hero__scroll" aria-label="Scroll down">
+      <span>SCROLL</span>
+      <span class="hero__scroll-line"></span>
+    </a>
+    <div class="hero__ticker" aria-hidden="true">
+      <div class="hero__ticker-track">
+        <span>NON-INVASIVE</span><span>•</span><span>CONTINUOUS BP</span><span>•</span><span>CLINICAL-GRADE</span><span>•</span><span>SKIN-WORN</span><span>•</span><span>REAL-TIME ALERTS</span><span>•</span>
+        <span>NON-INVASIVE</span><span>•</span><span>CONTINUOUS BP</span><span>•</span><span>CLINICAL-GRADE</span><span>•</span><span>SKIN-WORN</span><span>•</span><span>REAL-TIME ALERTS</span><span>•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATEMENT (black) ================= -->
+  <section class="statement" id="statement">
+    <div class="statement__inner">
+      <p class="statement__kicker">[ 01 / Our mission ]</p>
+      <h2 class="statement__text reveal">
+        WELCOME TO<br /><span class="accent">VĒNA VITALS</span>
+      </h2>
+      <p class="statement__lede reveal">
+        Where continuous biometrics meet medicine. Blood pressure is the body's most-watched number, and the least understood, because we only ever catch a single snapshot. Vēna closes the gap with a sensor thin enough to forget you're wearing, streaming the full picture instead of one moment in time.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= TECH / SCAN-IT split ================= -->
+  <section class="split-feature" id="tech">
+    <div class="split-feature__media">
+      <div class="monitor" id="monitor">
+        <div class="monitor__bar">
+          <span class="monitor__brand"><span class="brand-r">vēna</span><span class="brand-g">vitals</span></span>
+          <span class="monitor__live"><span class="monitor__dot"></span><span id="monState">LIVE</span></span>
+          <span class="monitor__clock" id="monClock">10:28:20</span>
+        </div>
+        <div class="monitor__body">
+          <div class="monitor__waves">
+            <div class="wave wave--art">
+              <span class="wave__label">A-LINE · mmHg</span>
+              <svg class="wave__svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+                <g class="wave__scroll"><path class="wave__line wave__line--art" id="bpWave" /></g>
+              </svg>
+            </div>
+            <div class="wave wave--track">
+              <span class="wave__label">VĒRITRACK · mmHg</span>
+              <svg class="wave__svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+                <g class="wave__scroll wave__scroll--slow"><path class="wave__line wave__line--track" id="plethWave" /></g>
+              </svg>
+            </div>
+          </div>
+          <div class="monitor__readouts">
+            <div class="ro ro--bp">
+              <span class="ro__unit">mmHg</span>
+              <div class="ro__row"><b id="moSys">119</b><i>SYS</i></div>
+              <div class="ro__row"><b id="moDia">80</b><i>DIA</i></div>
+              <div class="ro__row"><b id="moMap" class="ro__map">(93)</b><i>MAP</i></div>
+            </div>
+            <div class="ro ro--pulse">
+              <span class="ro__unit ro__unit--green">bpm</span>
+              <b id="moPulse">73</b>
+            </div>
+          </div>
+        </div>
+        <div class="monitor__toolbar">
+          <button class="mtool" id="monToggle" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span id="monAlarm">Pause Alarms</span>
+          </button>
+          <button class="mtool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Place Wearable</span></button>
+          <button class="mtool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>Capture Vitals</span></button>
+          <button class="mtool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg><span>Discharge</span></button>
+          <button class="mtool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.3 1a7 7 0 0 0-1.7-1L16.5 3h-4l-.4 2.4a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L5.1 11a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.4h4l.4-2.4a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.6a7 7 0 0 0 .1-1z"/></svg><span>Settings</span></button>
+        </div>
+      </div>
+      <div class="split-feature__tag">CLINICAL MONITOR</div>
+    </div>
+    <div class="split-feature__body">
+      <p class="eyebrow">[ 02 / The technology ]</p>
+      <h2 class="split-feature__title">
+        WEAR IT.<br /><span class="accent">READ IT.</span>
+      </h2>
+      <p class="split-feature__copy">
+        A soft capacitive pressure sensor — micropillars over a thin conductive film — gently applanates the artery beneath the skin. Every beat deflects the sensor and becomes a waveform: systolic, diastolic, and mean arterial pressure, captured beat-to-beat the way only an arterial line could before.
+      </p>
+      <ul class="split-feature__list">
+        <li><span>01</span> Soft, flexible patch, no cuff, no needle</li>
+        <li><span>02</span> Beat-to-beat blood pressure, 24/7</li>
+        <li><span>03</span> Streams to phone, clinic, and cloud</li>
+      </ul>
+      <a href="#product" class="btn btn--solid">See the product →</a>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT / APP ================= -->
+  <section class="product" id="product">
+    <div class="product__head">
+      <p class="eyebrow eyebrow--light">[ 03 / In your pocket ]</p>
+      <h2 class="product__title">YOUR VITALS,<br/><span class="accent">ALWAYS WITH YOU</span></h2>
+    </div>
+    <div class="product__row">
+      <div class="product__copy">
+        <p>The Vēna app turns a continuous stream of data into something you can actually act on: clear numbers, automated alerts, and a care loop that keeps your clinician in the conversation.</p>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <b>24/7</b><span>Continuous monitoring</span>
+          </div>
+          <div class="stat">
+            <span class="stat__dot" aria-hidden="true"></span>
+            <b>0</b><span>Cuffs required</span>
+          </div>
+          <div class="stat">
+            <span class="stat__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <b>&lt;2mm</b><span>Sensor profile</span>
+          </div>
+          <div class="stat">
+            <span class="stat__dot" aria-hidden="true"></span>
+            <b>Real-time</b><span>Clinician alerts</span>
+          </div>
+        </div>
+      </div>
+      <div class="product__phone">
+        <div class="appphone" id="appPhone">
+          <span class="appphone__notch"></span>
+          <div class="appphone__screen">
+            <div class="appphone__bar">
+              <span>9:41</span>
+              <span class="appphone__batt"></span>
+            </div>
+            <div class="appphone__brandrow">
+              <span class="appphone__brand"><span class="brand-r">vēna</span><span class="brand-g">vitals</span></span>
+            </div>
+            <h4 class="appphone__head">My Blood Pressure</h4>
+            <div class="appphone__tabs" role="tablist">
+              <button class="apptab is-active" data-view="now" role="tab" aria-selected="true">Realtime</button>
+              <button class="apptab" data-view="hist" role="tab" aria-selected="false">History</button>
+              <span class="apptab__pill" aria-hidden="true"></span>
+            </div>
+
+            <div class="appview" data-view="now">
+              <div class="gauge">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <circle class="gauge__track" cx="100" cy="100" r="84"/>
+                  <circle class="gauge__sys" cx="100" cy="100" r="84"/>
+                  <circle class="gauge__dia" cx="100" cy="100" r="84"/>
+                </svg>
+                <div class="gauge__val">
+                  <span class="gauge__sysn" id="appSys">119</span>
+                  <span class="gauge__unit">mmHg · SYS</span>
+                  <span class="gauge__dian"><b id="appDia">80</b> DIA</span>
+                </div>
+              </div>
+              <div class="pulsebar">
+                <span class="pulsebar__heart">♥</span>
+                <b id="appBpm">73</b><span class="pulsebar__u">BPM</span>
+                <svg class="pulsebar__ecg" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="wave__scroll wave__scroll--mini"><path class="pulsebar__line" id="miniEcg"/></g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="appview is-hidden" data-view="hist">
+              <div class="hist__avg">7-day average <b>124 / 81</b></div>
+              <svg class="hist__chart" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
+                <path class="hist__area" id="histArea"/>
+                <path class="hist__line" id="histLine"/>
+              </svg>
+              <div class="hist__days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+            </div>
+
+            <div class="appphone__alert">
+              <div class="appphone__alert-top"><span class="appphone__alert-dot"></span> Dr. Whitaker</div>
+              <p>Your pressure has been trending up this week, let's schedule a quick tele-visit.</p>
+              <div class="appphone__alert-btns">
+                <button class="ab ab--solid">Schedule</button>
+                <button class="ab">Reply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES (cards) ================= -->
+  <section class="features" id="features">
+    <div class="features__head">
+      <h2 class="features__title">BUILT FOR THE<br/><span class="accent">WAY BODIES ACTUALLY WORK</span></h2>
+      <p class="features__sub">Four reasons clinicians and patients are moving to continuous.</p>
+    </div>
+    <div class="features__grid">
+      <article class="card" tabindex="0">
+        <div class="card__top">
+          <span class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 12h4l2-4 3 8 2-4h7"/>
+            </svg>
+          </span>
+          <div class="card__num">01</div>
+        </div>
+        <h3>Non-invasive</h3>
+        <p>A sticker-thin sensor reads arterial pressure through the skin. No cuff squeeze, no catheter, no discomfort.</p>
+        <div class="card__more"><span class="card__metric">&lt;2mm</span> thin · painless wear</div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card__top">
+          <span class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+            </svg>
+          </span>
+          <div class="card__num">02</div>
+        </div>
+        <h3>Continuous</h3>
+        <p>Every heartbeat, all day and night. Catch the spikes, dips, and overnight patterns a single reading never sees.</p>
+        <div class="card__more"><span class="card__metric">24/7</span> beat-to-beat capture</div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card__top">
+          <span class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+          </span>
+          <div class="card__num">03</div>
+        </div>
+        <h3>Clinical-grade</h3>
+        <p>Arterial-line fidelity in a wearable form factor, validated against the references clinicians already trust.</p>
+        <div class="card__more"><span class="card__metric">±mmHg</span> reference accuracy</div>
+      </article>
+      <article class="card" tabindex="0">
+        <div class="card__top">
+          <span class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 18a7 7 0 0 1 14 0"/><path d="M8 18a4 4 0 0 1 8 0"/><circle cx="12" cy="18" r="1.3" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <div class="card__num">04</div>
+        </div>
+        <h3>Connected</h3>
+        <p>Data flows to your phone and care team in real time, with automated alerts when something needs attention.</p>
+        <div class="card__more"><span class="card__metric">Live</span> phone · clinic · cloud</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= CLINICAL EVIDENCE ================= -->
+  <section class="evidence" id="evidence">
+    <div class="evidence__head">
+      <p class="eyebrow">[ 04 / Clinical evidence ]</p>
+      <h2 class="evidence__title">PROVEN AGAINST THE<br/><span class="accent">GOLD STANDARD</span></h2>
+      <p class="evidence__sub">Validated in the operating room and the sleep lab against the references clinicians already trust.</p>
+    </div>
+
+    <article class="ev-case reveal">
+      <div class="ev-panel">
+        <span class="ev-tag">Operating room</span>
+        <h3>Real-time, accurate blood pressure, comparable to the gold-standard arterial line</h3>
+        <p>Mean absolute difference of 2.9–5.7 mmHg systolic and 1.8–4.2 mmHg diastolic versus an indwelling arterial line, validated at UVM Medical Center and UCI Health — no catheter required.</p>
+      </div>
+      <div class="ev-chart" id="orChart">
+        <div class="ev-chart__legend">
+          <span class="k k--aline">A-Line</span>
+          <span class="k k--track">VēriTrack</span>
+          <span class="ev-readout" id="orReadout"></span>
+        </div>
+        <div class="ev-plot">
+          <svg class="ev-svg" viewBox="0 0 600 230" preserveAspectRatio="none" aria-hidden="true">
+            <g class="ev-grid">
+              <line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="95" x2="600" y2="95"/>
+              <line x1="0" y1="150" x2="600" y2="150"/><line x1="0" y1="205" x2="600" y2="205"/>
+            </g>
+            <path id="orAline" class="ev-line ev-line--aline"/>
+            <path id="orTrack" class="ev-line ev-line--track"/>
+          </svg>
+          <span class="ev-scrub" aria-hidden="true"></span>
+        </div>
+        <div class="ev-chart__x"><span>00:00:00</span><span>time (hh:mm:ss)</span><span>05:00:00</span></div>
+      </div>
+    </article>
+
+    <article class="ev-case reveal">
+      <div class="ev-panel ev-panel--dark">
+        <span class="ev-tag">Sleep</span>
+        <h3>Uncovers nighttime blood-pressure variability and cardiovascular burden</h3>
+        <p>Continuous overnight monitoring surfaces surge events that single readings miss, improving sleep-disorder management.</p>
+      </div>
+      <div class="ev-split">
+        <div class="ev-mini">
+          <div class="ev-mini__top">Healthy subject <b class="ok"><span class="ev-num" data-to="0">0</span> surges/hr</b></div>
+          <svg class="ev-svg ev-svg--mini" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true">
+            <line class="ev-thresh" x1="0" y1="46" x2="300" y2="46"/>
+            <path id="sleepHealthy" class="ev-line ev-line--sleep"/>
+          </svg>
+          <div class="ev-mini__x">over the night →</div>
+        </div>
+        <div class="ev-mini">
+          <div class="ev-mini__top">Diagnosed with OSA <b class="bad"><span class="ev-num" data-to="51">0</span> surges/hr</b></div>
+          <svg class="ev-svg ev-svg--mini" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true">
+            <line class="ev-thresh" x1="0" y1="46" x2="300" y2="46"/>
+            <text x="296" y="38" class="ev-thresh-lbl" text-anchor="end">Δ30 mmHg</text>
+            <path id="sleepOSA" class="ev-line ev-line--sleep ev-line--bad"/>
+          </svg>
+          <div class="ev-mini__x">over the night →</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq">
+    <div class="faq__head">
+      <p class="eyebrow">[ 05 / Answers ]</p>
+      <h2 class="faq__title"><span class="accent">Questions,</span><br/>answered.</h2>
+    </div>
+    <div class="faq__list" id="faqList">
+      <div class="faq__item">
+        <button class="faq__q" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
+          <span class="faq__index">01</span>
+          <span class="faq__tag">Technology</span>
+          <span class="faq__question">How does Vēna measure blood pressure without a cuff?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+          <div class="faq__a-inner">
+            <span class="faq__ghost" aria-hidden="true">01</span>
+            <p>A soft capacitive pressure sensor applanates the artery just beneath the skin, and its micropillars register the pressure of every beat. That signal is translated into systolic, diastolic, and mean arterial pressure, continuously, and without the squeeze of a traditional cuff.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+          <span class="faq__index">02</span>
+          <span class="faq__tag">Comfort</span>
+          <span class="faq__question">Is it comfortable to wear all day?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+          <div class="faq__a-inner">
+            <span class="faq__ghost" aria-hidden="true">02</span>
+            <p>The patch is under two millimeters thick and flexes with your skin. Most people stop noticing it within minutes. It's designed to be worn through work, sleep, and exercise.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+          <span class="faq__index">03</span>
+          <span class="faq__tag">Use case</span>
+          <span class="faq__question">Who is Vēna Vitals built for?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+          <div class="faq__a-inner">
+            <span class="faq__ghost" aria-hidden="true">03</span>
+            <p>Patients managing hypertension, clinicians who need richer data between visits, and care teams monitoring high-risk or post-operative patients outside the hospital walls.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+          <span class="faq__index">04</span>
+          <span class="faq__tag">Privacy</span>
+          <span class="faq__question">Where does my data go?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+          <div class="faq__a-inner">
+            <span class="faq__ghost" aria-hidden="true">04</span>
+            <p>Readings stream securely to the Vēna app and, with your consent, to your care team. You control what's shared and can export or delete your record at any time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+          <span class="faq__index">05</span>
+          <span class="faq__tag">Availability</span>
+          <span class="faq__question">Is the sensor available now?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+          <div class="faq__a-inner">
+            <span class="faq__ghost" aria-hidden="true">05</span>
+            <p>Vēna is rolling out through clinical and research partners first. Request a demo below and we'll get you into the next cohort.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="faq__foot">
+      <span>Still have a question?</span>
+      <a href="#contact" class="btn btn--solid">Talk to us →</a>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT / CTA ================= -->
+  <section class="contact" id="contact">
+    <div class="contact__grid">
+      <div class="contact__intro">
+        <p class="eyebrow">[ 06 / Get started ]</p>
+        <h2 class="contact__title">SEE YOUR<br/>VITALS<br/><span class="accent">IN MOTION.</span></h2>
+        <p class="contact__copy">Tell us where you'd use Vēna Vitals: clinic, lab, or pilot study, and we'll get you a hands-on demo with the right team.</p>
+      </div>
+      <form class="contact__card" id="demoForm" novalidate>
+        <label class="field">
+          <span class="field__label">Name</span>
+          <input type="text" name="name" required />
+        </label>
+        <label class="field">
+          <span class="field__label">Work email</span>
+          <input type="email" name="email" required />
+        </label>
+        <label class="field">
+          <span class="field__label">Organization</span>
+          <input type="text" name="org" />
+        </label>
+        <button type="submit" class="btn btn--solid contact__submit">Request a demo →</button>
+        <p class="contact__note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER WORDMARK ================= -->
+  <footer class="footer">
+    <div class="footer__links">
+      <div class="footer__col">
+        <span class="footer__label">Vēna Vitals</span>
+        <a href="#tech">Technology</a>
+        <a href="#product">Product</a>
+        <a href="#features">Why Vēna</a>
+      </div>
+      <div class="footer__col">
+        <span class="footer__label">Company</span>
+        <a href="#contact">Request a demo</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:hello@venavitals.com">Contact</a>
+      </div>
+      <div class="footer__col">
+        <span class="footer__label">Connect</span>
+        <a href="#">LinkedIn</a>
+        <a href="#">X / Twitter</a>
+        <a href="#">Newsletter</a>
+      </div>
+    </div>
+    <div class="footer__wordmark" aria-hidden="true">VITALS</div>
+    <div class="footer__base">
+      <span>© 2026 Vēna Vitals. All rights reserved.</span>
+      <span>Continuous vitals, reinvented.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-label="Close-up of the Vēna Vitals flexible sensor: gold conductive traces on a transparent film">
+  <defs>
+    <radialGradient id="cuBg" cx="50%" cy="34%" r="85%">
+      <stop offset="0" stop-color="#dfe6ea"/>
+      <stop offset="0.55" stop-color="#c4ccd2"/>
+      <stop offset="1" stop-color="#9aa3ab"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.45" stop-color="#eaf1f5" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#cfe0ea" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.18" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.78" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#dcebf3" stop-opacity="0.5"/>
+    </linearGradient>
+    <!-- metallic gold across a trace -->
+    <linearGradient id="goldX" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9c6326"/>
+      <stop offset="0.4" stop-color="#f6d68f"/>
+      <stop offset="0.55" stop-color="#ffe9b8"/>
+      <stop offset="0.7" stop-color="#e2a851"/>
+      <stop offset="1" stop-color="#8a541f"/>
+    </linearGradient>
+    <linearGradient id="goldPad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4d391"/>
+      <stop offset="0.5" stop-color="#d8a04e"/>
+      <stop offset="1" stop-color="#a66a2c"/>
+    </linearGradient>
+    <linearGradient id="connector" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8cf9a"/>
+      <stop offset="1" stop-color="#b88a45"/>
+    </linearGradient>
+    <pattern id="padGrid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 0 H14 M0 0 V14" stroke="#7a4e21" stroke-width="1.1" opacity="0.55"/>
+    </pattern>
+    <filter id="cuTex" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/>
+    </filter>
+    <filter id="cuSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11"/></filter>
+    <filter id="cuShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+
+  <!-- studio surface -->
+  <rect width="720" height="900" fill="url(#cuBg)"/>
+  <rect width="720" height="900" filter="url(#cuTex)" style="mix-blend-mode:multiply" opacity="0.5"/>
+
+  <!-- contact shadow under the film -->
+  <rect x="168" y="96" width="392" height="760" rx="30" fill="#34404a" opacity="0.3" filter="url(#cuShadow)" transform="rotate(-2 360 470)"/>
+
+  <g transform="rotate(-2 360 470)">
+    <!-- transparent flexible film -->
+    <rect x="150" y="74" width="420" height="780" rx="28" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+
+    <!-- gold sensing pad (active area) -->
+    <g>
+      <rect x="252" y="150" width="216" height="168" rx="8" fill="url(#goldPad)"/>
+      <rect x="252" y="150" width="216" height="168" rx="8" fill="url(#padGrid)"/>
+      <rect x="252" y="150" width="216" height="168" rx="8" fill="none" stroke="#7a4e21" stroke-width="2"/>
+      <!-- pad specular -->
+      <rect x="262" y="160" width="120" height="60" rx="6" fill="#ffffff" opacity="0.18"/>
+    </g>
+
+    <!-- fan of gold conductive traces from connector to pad -->
+    <g stroke-linecap="round" fill="none">
+      <!-- wide metallic base -->
+      <g stroke="url(#goldX)" stroke-width="9">
+        <path d="M262 318 C 250 460 232 560 248 712"/>
+        <path d="M290 318 C 284 470 270 568 286 712"/>
+        <path d="M318 318 C 318 472 312 572 322 712"/>
+        <path d="M346 318 C 350 474 350 574 358 712"/>
+        <path d="M374 318 C 378 474 388 574 394 712"/>
+        <path d="M402 318 C 408 472 426 568 430 712"/>
+        <path d="M430 318 C 440 470 466 566 466 712"/>
+        <path d="M458 318 C 474 462 502 560 502 712"/>
+      </g>
+      <!-- specular highlight along each trace -->
+      <g stroke="#fff3d6" stroke-width="2" opacity="0.7">
+        <path d="M262 318 C 250 460 232 560 248 712"/>
+        <path d="M290 318 C 284 470 270 568 286 712"/>
+        <path d="M318 318 C 318 472 312 572 322 712"/>
+        <path d="M346 318 C 350 474 350 574 358 712"/>
+        <path d="M374 318 C 378 474 388 574 394 712"/>
+        <path d="M402 318 C 408 472 426 568 430 712"/>
+        <path d="M430 318 C 440 470 466 566 466 712"/>
+        <path d="M458 318 C 474 462 502 560 502 712"/>
+      </g>
+    </g>
+
+    <!-- connector strip -->
+    <rect x="226" y="706" width="300" height="86" rx="10" fill="url(#connector)"/>
+    <rect x="226" y="706" width="300" height="86" rx="10" fill="none" stroke="#8a6024" stroke-width="2"/>
+    <g fill="#9c6e2e">
+      <rect x="244" y="724" width="10" height="50" rx="3"/><rect x="272" y="724" width="10" height="50" rx="3"/>
+      <rect x="300" y="724" width="10" height="50" rx="3"/><rect x="328" y="724" width="10" height="50" rx="3"/>
+      <rect x="356" y="724" width="10" height="50" rx="3"/><rect x="384" y="724" width="10" height="50" rx="3"/>
+      <rect x="412" y="724" width="10" height="50" rx="3"/><rect x="440" y="724" width="10" height="50" rx="3"/>
+      <rect x="468" y="724" width="10" height="50" rx="3"/><rect x="496" y="724" width="10" height="50" rx="3"/>
+    </g>
+    <text x="200" y="760" font-family="'Space Mono', monospace" font-size="13" fill="#5c4a36" transform="rotate(-90 200 760)" letter-spacing="2">VĒNA · FX-01</text>
+
+    <!-- film reflections -->
+    <rect x="150" y="74" width="420" height="780" rx="28" fill="url(#glassSheen)"/>
+    <path d="M180 110 L300 110 L210 840 L150 840 L150 200 Z" fill="#ffffff" opacity="0.07"/>
+  </g>
+</svg>

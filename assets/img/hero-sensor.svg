@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" fill="none" role="img" aria-label="Vena Vitals flexible skin sensor with live pulse">
+  <defs>
+    <linearGradient id="patch" x1="120" y1="120" x2="520" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f3f3f4"/>
+      <stop offset="1" stop-color="#dededf"/>
+    </linearGradient>
+    <linearGradient id="patchEdge" x1="120" y1="120" x2="520" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c9c9cb"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff7b76"/>
+      <stop offset="0.55" stop-color="#d9534f"/>
+      <stop offset="1" stop-color="#b8423e"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d9534f" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#d9534f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="80" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9534f" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#d9534f"/>
+      <stop offset="0.75" stop-color="#e8615c"/>
+      <stop offset="1" stop-color="#e8615c" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="320" cy="520" rx="190" ry="26" fill="#0a0a0a" opacity="0.16" filter="url(#soft)"/>
+
+  <!-- ambient glow -->
+  <circle cx="320" cy="300" r="220" fill="url(#glow)"/>
+
+  <!-- flexible patch, tilted -->
+  <g transform="rotate(-8 320 300)">
+    <rect x="150" y="150" width="340" height="300" rx="46" fill="url(#patchEdge)"/>
+    <rect x="158" y="158" width="324" height="284" rx="40" fill="url(#patch)"/>
+    <rect x="158" y="158" width="324" height="284" rx="40" fill="none" stroke="#ffffff" stroke-opacity="0.8"/>
+
+    <!-- ultrasonic transducer array -->
+    <g fill="#cfcfd2">
+      <!-- 7 cols x 5 rows of sensor cells -->
+      <g>
+        <rect x="196" y="196" width="30" height="30" rx="7"/>
+        <rect x="238" y="196" width="30" height="30" rx="7"/>
+        <rect x="280" y="196" width="30" height="30" rx="7"/>
+        <rect x="322" y="196" width="30" height="30" rx="7"/>
+        <rect x="364" y="196" width="30" height="30" rx="7"/>
+        <rect x="406" y="196" width="30" height="30" rx="7"/>
+      </g>
+      <g>
+        <rect x="196" y="238" width="30" height="30" rx="7"/>
+        <rect x="238" y="238" width="30" height="30" rx="7"/>
+        <rect x="280" y="238" width="30" height="30" rx="7"/>
+        <rect x="322" y="238" width="30" height="30" rx="7"/>
+        <rect x="364" y="238" width="30" height="30" rx="7"/>
+        <rect x="406" y="238" width="30" height="30" rx="7"/>
+      </g>
+      <g>
+        <rect x="196" y="322" width="30" height="30" rx="7"/>
+        <rect x="238" y="322" width="30" height="30" rx="7"/>
+        <rect x="280" y="322" width="30" height="30" rx="7"/>
+        <rect x="322" y="322" width="30" height="30" rx="7"/>
+        <rect x="364" y="322" width="30" height="30" rx="7"/>
+        <rect x="406" y="322" width="30" height="30" rx="7"/>
+      </g>
+      <g>
+        <rect x="196" y="364" width="30" height="30" rx="7"/>
+        <rect x="238" y="364" width="30" height="30" rx="7"/>
+        <rect x="280" y="364" width="30" height="30" rx="7"/>
+        <rect x="322" y="364" width="30" height="30" rx="7"/>
+        <rect x="364" y="364" width="30" height="30" rx="7"/>
+        <rect x="406" y="364" width="30" height="30" rx="7"/>
+      </g>
+    </g>
+
+    <!-- live core node -->
+    <circle cx="320" cy="300" r="46" fill="url(#core)"/>
+    <circle cx="320" cy="300" r="46" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="320" cy="300" r="46" fill="none" stroke="#d9534f" stroke-width="2">
+      <animate attributeName="r" values="46;80;46" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <!-- heartbeat glyph -->
+    <path d="M300 300 h10 l5 -14 l8 28 l6 -14 h11" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <!-- corner index -->
+    <circle cx="448" cy="408" r="5" fill="#d9534f"/>
+  </g>
+
+  <!-- ECG waveform crossing the device -->
+  <path d="M70 300 H200 l18 0 l14 -56 l20 112 l16 -150 l18 188 l14 -94 h20 H440 l16 -30 l12 30 H570"
+        stroke="url(#wave)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <animate attributeName="opacity" values="0.55;1;0.55" dur="3s" repeatCount="indefinite"/>
+  </path>
+</svg>

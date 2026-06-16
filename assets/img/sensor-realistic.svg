@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Vēna Vitals flexible skin sensor conforming to the wrist">
+  <defs>
+    <!-- clinical bokeh background -->
+    <radialGradient id="bg" cx="70%" cy="28%" r="90%">
+      <stop offset="0" stop-color="#27333b"/>
+      <stop offset="0.5" stop-color="#161e24"/>
+      <stop offset="1" stop-color="#0b0f12"/>
+    </radialGradient>
+    <!-- skin tones -->
+    <linearGradient id="skin" x1="0" y1="800" x2="900" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#caa184"/>
+      <stop offset="0.35" stop-color="#e7c0a2"/>
+      <stop offset="0.7" stop-color="#f0cfb4"/>
+      <stop offset="1" stop-color="#d9ad8c"/>
+    </linearGradient>
+    <radialGradient id="skinLight" cx="42%" cy="62%" r="55%">
+      <stop offset="0" stop-color="#ffe9d6" stop-opacity="0.85"/>
+      <stop offset="0.6" stop-color="#ffe9d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skinShade" x1="0" y1="800" x2="300" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7e5b44" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7e5b44" stop-opacity="0"/>
+    </linearGradient>
+    <!-- translucent film -->
+    <linearGradient id="film" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#dfeaf2" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#bcd0dd" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="filmSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="0.25" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#cfe0ec" stop-opacity="0.4"/>
+    </linearGradient>
+    <!-- gold/copper circuit -->
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2c98a"/>
+      <stop offset="0.5" stop-color="#c98a52"/>
+      <stop offset="1" stop-color="#9c6638"/>
+    </linearGradient>
+
+    <!-- fine stretchable mesh -->
+    <pattern id="mesh" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M2 17 H32 M17 2 V32" stroke="url(#gold)" stroke-width="1.4" fill="none" opacity="0.85"/>
+      <rect x="8" y="8" width="18" height="18" rx="6" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.9"/>
+      <circle cx="17" cy="17" r="2.2" fill="url(#gold)"/>
+      <circle cx="0" cy="0" r="1.6" fill="url(#gold)"/>
+      <circle cx="34" cy="0" r="1.6" fill="url(#gold)"/>
+      <circle cx="0" cy="34" r="1.6" fill="url(#gold)"/>
+      <circle cx="34" cy="34" r="1.6" fill="url(#gold)"/>
+    </pattern>
+
+    <!-- skin pore texture -->
+    <filter id="skinTex" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0"/>
+    </filter>
+    <filter id="bokeh" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+
+    <clipPath id="armClip"><path d="M0 800 L0 470 C 240 430 470 470 760 360 C 980 280 1120 250 1200 250 L1200 800 Z"/></clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g filter="url(#bokeh)" opacity="0.55">
+    <circle cx="930" cy="150" r="46" fill="#3f5b6b"/>
+    <circle cx="1060" cy="230" r="30" fill="#557083"/>
+    <circle cx="840" cy="90" r="26" fill="#324a58"/>
+    <circle cx="1130" cy="120" r="34" fill="#2b4150"/>
+  </g>
+
+  <!-- forearm -->
+  <path d="M0 800 L0 470 C 240 430 470 470 760 360 C 980 280 1120 250 1200 250 L1200 800 Z" fill="url(#skin)"/>
+  <g clip-path="url(#armClip)">
+    <rect x="0" y="240" width="1200" height="560" fill="url(#skinLight)"/>
+    <rect x="0" y="240" width="1200" height="560" fill="url(#skinShade)"/>
+    <!-- pore texture -->
+    <rect x="0" y="240" width="1200" height="560" filter="url(#skinTex)" style="mix-blend-mode:multiply" opacity="0.7"/>
+    <!-- soft tendon highlights -->
+    <path d="M120 760 C 360 560 560 520 900 400" stroke="#ffe9d6" stroke-width="60" fill="none" opacity="0.12" filter="url(#soft)"/>
+    <path d="M40 800 C 320 600 620 560 980 430" stroke="#8a6249" stroke-width="40" fill="none" opacity="0.14" filter="url(#soft)"/>
+  </g>
+
+  <!-- contact shadow under the patch -->
+  <ellipse cx="560" cy="470" rx="190" ry="70" fill="#5a3d2c" opacity="0.4" filter="url(#soft)" transform="rotate(-15 560 470)"/>
+
+  <!-- the flexible patch, foreshortened on the skin plane -->
+  <g transform="translate(560 430) rotate(-15) skewX(-6) scale(1 0.62)">
+    <!-- film body -->
+    <rect x="-200" y="-200" width="400" height="400" rx="44" fill="url(#film)" stroke="#ffffff" stroke-opacity="0.35"/>
+    <!-- mesh circuit -->
+    <rect x="-176" y="-176" width="352" height="352" rx="30" fill="url(#mesh)"/>
+    <!-- sensor IC chips -->
+    <rect x="-44" y="-44" width="88" height="88" rx="14" fill="#7a5230" opacity="0.85"/>
+    <rect x="-44" y="-44" width="88" height="88" rx="14" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="0" cy="0" r="16" fill="#3c2a1b"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+    <!-- glossy sheen over the film -->
+    <rect x="-200" y="-200" width="400" height="400" rx="44" fill="url(#filmSheen)"/>
+    <!-- crisp edge highlight -->
+    <rect x="-200" y="-200" width="400" height="400" rx="44" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5"/>
+  </g>
+
+  <!-- vignette -->
+  <rect width="1200" height="800" fill="url(#bg)" opacity="0.0"/>
+  <radialGradient id="vig" cx="50%" cy="55%" r="75%">
+    <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.32"/>
+  </radialGradient>
+  <rect width="1200" height="800" fill="url(#vig)"/>
+</svg>
